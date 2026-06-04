@@ -1,0 +1,21 @@
+<div class="row mt-4" *ngIf="productinfo.length >0; else noproduct">
+    <div class="col-md-8 offset-md-2 mb-2" *ngFor="let proud of productinfo; TrackBy : trackbyfun">
+        <mat-card>
+            <mat-card-title>{{proud.pName}}</mat-card-title>
+            <mat-card-subtitle><strong>{{proud.pStatus}}</strong></mat-card-subtitle>
+            <mat-card-content>{{proud.pDetail}}</mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between">
+                <button mat-raised-button color="primary" (click)="onstatuschange(proud.Pid, all.Inprogress)">Inprogress</button>
+                <button mat-raised-button color="accent" (click)="onstatuschange(proud.Pid, all.Dispatch)">Dispatch</button>
+                <button mat-raised-button color="warn" (click)="onstatuschange(proud.Pid, all.Deliverd)">Delivered</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+
+
+<ng-template #noproduct>
+    <p class="alert alert-info">
+        Plz Enter valid products!!!!
+    </p>
+</ng-template>
